@@ -1,0 +1,759 @@
+@charset "UTF-8";
+
+/* ========== 基本設定 ========== */
+body{
+    margin: 0;
+    font-family: "Noto Sans TC", sans-serif;
+    color: #e8edf7;
+    background-color: #0b1220;
+    line-height: 1.7;
+}
+.wp{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+.en{
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 2px;
+}
+.yellow{
+    color: #f5b400;
+}
+.blue{
+    color: #4d8dff;
+}
+
+/* ========== header ========== */
+.page-header{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: rgba(11,18,32,0.9);
+    border-bottom: 1px solid #1f2b45;
+}
+.header-in{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo{
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+    margin: 12px 0;
+}
+.logo a{
+    color: #fff;
+    text-decoration: none;
+}
+.logo img{
+    height: 40px;
+    margin-right: 10px;
+    padding: 4px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: 0.6s;
+}
+.logo:hover img{
+    transform: rotate(360deg);
+}
+.main-nav{
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.main-nav li{
+    margin-left: 28px;
+}
+.main-nav a{
+    position: relative;
+    color: #c9d3e8;
+    font-size: 1.05rem;
+    text-decoration: none;
+    padding: 6px 0;
+    transition: 0.3s;
+}
+/* 滑過時底線從中間長出來 */
+.main-nav a::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: #f5b400;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+.main-nav a:hover,
+.main-nav .now{
+    color: #fff;
+}
+.main-nav a:hover::after,
+.main-nav .now::after{
+    left: 0;
+    width: 100%;
+}
+
+/* ========== 首頁 hero ========== */
+.hero{
+    position: relative;
+    overflow: hidden;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0b1220 0%, #12305e 55%, #1d4fa3 100%);
+}
+.hero-in{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.hero-text{
+    width: 58%;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s;
+}
+.hero-tag{
+    display: inline-block;
+    background-color: #f5b400;
+    color: #0b1220;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+.hero h2{
+    font-size: 6rem;
+    line-height: 1;
+    margin: 20px 0;
+}
+.hero p{
+    font-size: 1.2rem;
+    color: #c9d3e8;
+}
+.hero-pic{
+    width: 38%;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+.hero-pic img{
+    width: 75%;
+    animation: floating 3s infinite;
+    position: relative;
+}
+/* 背景裝飾圈圈 */
+.ring{
+    position: absolute;
+    border: 2px dashed rgba(245,180,0,0.35);
+    border-radius: 50%;
+    animation: spin 30s linear infinite;
+}
+.r1{
+    width: 600px;
+    height: 600px;
+    right: -120px;
+    top: -80px;
+}
+.r2{
+    width: 300px;
+    height: 300px;
+    left: -100px;
+    bottom: -100px;
+    border-color: rgba(77,141,255,0.4);
+    animation-duration: 18s;
+}
+
+@keyframes floating{
+    0%{top: 0px; transform: rotate(-8deg);}
+    50%{top: -30px; transform: rotate(8deg);}
+    100%{top: 0px; transform: rotate(-8deg);}
+}
+@keyframes spin{
+    0%{transform: rotate(0deg);}
+    100%{transform: rotate(360deg);}
+}
+@keyframes fadeUp{
+    0%{opacity: 0; transform: translateY(40px);}
+    100%{opacity: 1; transform: translateY(0);}
+}
+
+/* ========== 按鈕 ========== */
+.btn{
+    display: inline-block;
+    background-color: #f5b400;
+    color: #0b1220;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    margin: 20px 12px 0 0;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(245,180,0,0.35);
+    transition: 0.3s;
+}
+.btn:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(245,180,0,0.55);
+}
+.btn-line{
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: none;
+}
+.btn-line:hover{
+    background-color: #fff;
+    color: #0b1220;
+    box-shadow: none;
+}
+
+/* ========== 數據區 ========== */
+.stats{
+    display: flex;
+    justify-content: space-between;
+    margin-top: -60px;
+    position: relative;
+    z-index: 3;
+}
+.stat{
+    width: 23%;
+    box-sizing: border-box;
+    background-color: #131d33;
+    border: 1px solid #1f2b45;
+    border-radius: 14px;
+    padding: 24px 10px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+.stat:hover{
+    transform: translateY(-8px);
+    border-color: #f5b400;
+}
+.stat .num{
+    font-size: 3.2rem;
+    line-height: 1;
+    color: #f5b400;
+}
+.stat p{
+    margin: 8px 0 0;
+    color: #93a1bd;
+}
+
+/* ========== 標題 ========== */
+.sec-title{
+    text-align: center;
+    margin: 70px 0 30px;
+}
+.sec-title .en{
+    display: block;
+    color: #f5b400;
+    font-size: 1.3rem;
+}
+.sec-title h2{
+    font-size: 2.3rem;
+    margin: 0;
+}
+.sec-title h2::after{
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, #4d8dff, #f5b400);
+    border-radius: 4px;
+}
+
+/* 內頁上方大標題 */
+.page-top{
+    background: linear-gradient(135deg, #12305e, #1d4fa3);
+    text-align: center;
+    padding: 70px 0 60px;
+    position: relative;
+    overflow: hidden;
+}
+.page-top h2{
+    font-size: 3rem;
+    margin: 0;
+    animation: fadeUp 0.8s;
+}
+.page-top p{
+    color: #c9d3e8;
+    margin: 6px 0 0;
+    animation: fadeUp 1.2s;
+}
+
+/* ========== 首頁 文章 + 側欄 ========== */
+.news-content{
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto 60px;
+}
+article{
+    width: 66%;
+}
+article h3{
+    color: #f5b400;
+    border-left: 6px solid #4d8dff;
+    padding-left: 12px;
+    font-size: 1.5rem;
+}
+article img{
+    width: 100%;
+    border-radius: 14px;
+}
+aside{
+    width: 28%;
+    align-self: flex-start;
+    position: sticky;
+    top: 90px;
+    background-color: #131d33;
+    border: 1px solid #1f2b45;
+    border-radius: 14px;
+    padding: 24px;
+}
+aside h3{
+    color: #f5b400;
+    margin-top: 0;
+}
+aside li{
+    margin-bottom: 10px;
+}
+.banner{
+    width: 100%;
+    display: block;
+}
+
+/* 滑鼠互動小方塊（首頁） */
+#hit-box{
+    margin-top: 24px;
+    background-color: #0b1220;
+    border: 2px dashed #4d8dff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#hit-box:hover{
+    background-color: #f5b400;
+    color: #0b1220;
+    border-color: #f5b400;
+}
+
+/* ========== 卡片（裝備、選手） ========== */
+.cards{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 60px;
+}
+.cad{
+    width: 23%;
+    background-color: #131d33;
+    border: 1px solid #1f2b45;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 24px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+.cad:hover{
+    box-shadow: 0 14px 30px rgba(77,141,255,0.3);
+    transform: translateY(-8px);
+    border-color: #4d8dff;
+}
+.photo-box{
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #fff;
+}
+.ph{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transition: 0.5s;
+}
+.cad:hover .ph{
+    transform: scale(1.1);
+}
+.cad h3{
+    color: #f5b400;
+    font-size: 1.3rem;
+    margin: 14px 0 4px;
+}
+.cad p{
+    color: #c9d3e8;
+    margin: 0;
+}
+.more-btn{
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 8px;
+    background-color: transparent;
+    color: #4d8dff;
+    border: 1px solid #4d8dff;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.more-btn:hover{
+    background-color: #4d8dff;
+    color: #fff;
+}
+.more{
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #1f2b45;
+    font-size: 0.95rem;
+    color: #c9d3e8;
+}
+.more ul{
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* ========== 技巧頁 ========== */
+.skill-area{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.skill-list{
+    width: 44%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.skill{
+    width: 48%;
+    box-sizing: border-box;
+    background-color: #131d33;
+    border: 1px solid #1f2b45;
+    border-radius: 14px;
+    padding: 20px 10px;
+    margin-bottom: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.skill:hover{
+    background-color: #f5b400;
+    color: #0b1220;
+    transform: scale(1.05);
+}
+.skill .en{
+    display: block;
+    font-size: 2.2rem;
+    line-height: 1;
+}
+.skill-info{
+    width: 52%;
+    box-sizing: border-box;
+    min-height: 236px;
+    background: linear-gradient(135deg, #12305e, #1d4fa3);
+    border-radius: 14px;
+    padding: 28px;
+}
+#info-title{
+    margin: 0 0 10px;
+    color: #f5b400;
+    font-size: 1.8rem;
+}
+
+/* 球場 */
+.court{
+    position: relative;
+    height: 320px;
+    margin-top: 10px;
+    background-color: #1f7a4d;
+    border: 4px solid #fff;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.court .line{
+    position: absolute;
+    background-color: rgba(255,255,255,0.8);
+}
+.court .mid{
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+}
+.court .s1{
+    top: 0;
+    left: 35%;
+    width: 3px;
+    height: 100%;
+}
+.court .s2{
+    top: 0;
+    left: 65%;
+    width: 3px;
+    height: 100%;
+}
+.court .net{
+    top: 0;
+    left: 50%;
+    width: 8px;
+    height: 100%;
+    margin-left: -4px;
+    background: repeating-linear-gradient(0deg, #fff 0px, #fff 4px, transparent 4px, transparent 10px);
+    box-shadow: 0 0 12px rgba(0,0,0,0.5);
+}
+.player{
+    position: absolute;
+    top: 50%;
+    width: 46px;
+    height: 46px;
+    margin-top: -23px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 46px;
+    font-weight: 700;
+}
+.p-a{
+    left: 6%;
+    background-color: #f5b400;
+    color: #0b1220;
+}
+.p-b{
+    right: 6%;
+    background-color: #4d8dff;
+    color: #fff;
+}
+#shuttle{
+    position: absolute;
+    left: 10%;
+    top: 40%;
+    width: 40px;
+}
+.shot-btns{
+    text-align: center;
+    margin-bottom: 60px;
+}
+#shot-name{
+    text-align: center;
+    font-size: 1.2rem;
+    color: #f5b400;
+    height: 30px;
+    margin-top: 16px;
+}
+
+/* ========== 規則頁 ========== */
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+th{
+    background-color: #1d4fa3;
+    color: #fff;
+    padding: 14px;
+    font-size: 1.1rem;
+}
+td{
+    border-bottom: 1px solid #1f2b45;
+    padding: 14px;
+    text-align: center;
+    background-color: #131d33;
+    transition: 0.2s;
+}
+tr:nth-child(odd) td{
+    background-color: #17223b;
+}
+tr:hover td{
+    background-color: #f5b400;
+    color: #0b1220;
+}
+.rule-steps{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.step{
+    width: 23%;
+    box-sizing: border-box;
+    background-color: #131d33;
+    border-top: 4px solid #f5b400;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: 0.3s;
+}
+.step:hover{
+    transform: translateY(-6px);
+    background-color: #17223b;
+}
+.step .en{
+    font-size: 2.6rem;
+    line-height: 1;
+    color: #4d8dff;
+}
+.step p{
+    margin: 8px 0 0;
+    color: #c9d3e8;
+}
+
+/* FAQ */
+.faq{
+    margin-bottom: 60px;
+}
+.q{
+    background-color: #131d33;
+    border: 1px solid #1f2b45;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    position: relative;
+    transition: 0.3s;
+}
+.q:hover{
+    border-color: #f5b400;
+}
+.q::after{
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-size: 1.5rem;
+    color: #f5b400;
+}
+.a{
+    display: none;
+    padding: 14px 20px;
+    color: #c9d3e8;
+    border-left: 4px solid #4d8dff;
+    margin-left: 10px;
+}
+
+/* ========== 選手頁 ========== */
+.player-card{
+    width: 48%;
+    position: relative;
+    display: flex;
+    background-color: #131d33;
+    border: 1px solid #1f2b45;
+    border-radius: 14px;
+    margin-top: 24px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+.player-card:hover{
+    transform: translateY(-6px);
+    border-color: #f5b400;
+    box-shadow: 0 14px 30px rgba(245,180,0,0.2);
+}
+.avatar{
+    width: 36%;
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(160deg, #1d4fa3, #0b1220);
+}
+.avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.avatar.gold{
+    background: linear-gradient(160deg, #f5b400, #8a5a00);
+}
+.p-info{
+    width: 64%;
+    padding: 20px;
+}
+.p-info h3{
+    margin: 0;
+    font-size: 1.5rem;
+}
+.p-info .en{
+    color: #93a1bd;
+    font-size: 1.1rem;
+}
+.p-info p{
+    color: #c9d3e8;
+    margin: 8px 0 0;
+}
+.badge{
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background-color: #f5b400;
+    color: #0b1220;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+}
+#medal-btn{
+    display: block;
+    margin: 10px auto 50px;
+}
+#medal{
+    display: none;
+    text-align: center;
+    background: linear-gradient(135deg, #f5b400, #ffdd66);
+    color: #0b1220;
+    border-radius: 14px;
+    padding: 30px;
+    margin: -20px 0 60px;
+}
+#medal h3{
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* ========== footer ========== */
+footer{
+    background-color: #070c16;
+    border-top: 1px solid #1f2b45;
+}
+.ft{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 4%;
+    color: #93a1bd;
+}
+.ft .en{
+    font-size: 1.8rem;
+    color: #fff;
+}
+#top-btn{
+    background-color: #1d4fa3;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#top-btn:hover{
+    background-color: #f5b400;
+    color: #0b1220;
+}

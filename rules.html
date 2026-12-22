@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比賽規則 | 羽球小天地</title>
+    <link rel="icon" href="images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <!--header-->
+    <header class="page-header">
+        <div class="header-in wp">
+            <h1 class="logo"><a href="index.html"><img src="images/icon.png" alt="logo"></a><a href="index.html">羽球小天地</a></h1>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="gear.html">裝備介紹</a></li>
+                    <li><a href="skills.html">技巧教學</a></li>
+                    <li><a class="now" href="rules.html">比賽規則</a></li>
+                    <li><a href="players.html">台灣選手</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--頁面標題-->
+    <div class="page-top">
+        <h2>羽球比賽規則</h2>
+        <p class="en">KNOW THE GAME</p>
+    </div>
+
+    <div class="wp">
+        <!--基本規則-->
+        <div class="sec-title">
+            <span class="en">Basic Rules</span>
+            <h2>基本規則</h2>
+        </div>
+        <div class="rule-steps">
+            <div class="step">
+                <span class="en">01</span>
+                <h3>三局兩勝</h3>
+                <p>每局先得 21 分的一方獲勝，先贏兩局就贏得比賽。</p>
+            </div>
+            <div class="step">
+                <span class="en">02</span>
+                <h3>每球得分</h3>
+                <p>不論哪一方發球，贏得這一球的一方就得 1 分。</p>
+            </div>
+            <div class="step">
+                <span class="en">03</span>
+                <h3>領先兩分</h3>
+                <p>20 比 20 平手時要領先 2 分才能贏，最多打到 30 分。</p>
+            </div>
+            <div class="step">
+                <span class="en">04</span>
+                <h3>發球規定</h3>
+                <p>擊球點要低於腰部，並且要發到對角的發球區。</p>
+            </div>
+        </div>
+
+        <!--表格-->
+        <div class="sec-title">
+            <span class="en">Singles vs Doubles</span>
+            <h2>比賽資料一覽</h2>
+        </div>
+        <table>
+            <tr>
+                <th>項目</th>
+                <th>單打</th>
+                <th>雙打</th>
+            </tr>
+            <tr>
+                <td>上場人數</td>
+                <td>每邊 1 人</td>
+                <td>每邊 2 人</td>
+            </tr>
+            <tr>
+                <td>場地長度</td>
+                <td>13.4 公尺</td>
+                <td>13.4 公尺</td>
+            </tr>
+            <tr>
+                <td>場地寬度</td>
+                <td>5.18 公尺</td>
+                <td>6.1 公尺</td>
+            </tr>
+            <tr>
+                <td>球網高度（中間）</td>
+                <td>1.524 公尺</td>
+                <td>1.524 公尺</td>
+            </tr>
+            <tr>
+                <td>每局分數</td>
+                <td>21 分</td>
+                <td>21 分</td>
+            </tr>
+        </table>
+
+        <!--FAQ-->
+        <div class="sec-title">
+            <span class="en">FAQ</span>
+            <h2>常見問題</h2>
+        </div>
+        <div class="faq">
+            <div class="q">球打到線上算界內還是界外？</div>
+            <div class="a">壓線算界內！只要羽毛球的球頭碰到邊線，就是好球。</div>
+
+            <div class="q">打球時身體可以碰到球網嗎？</div>
+            <div class="a">不行。比賽進行中，球拍、身體或衣服碰到球網都算犯規，對方得分。</div>
+
+            <div class="q">球擦到網子再掉到對面，算不算？</div>
+            <div class="a">對打時球擦網過去，只要落在界內就是好球，對手要自己想辦法接。</div>
+
+            <div class="q">單打和雙打的發球區一樣嗎？</div>
+            <div class="a">不一樣。單打的發球區比較「長而窄」，雙打的發球區比較「短而寬」。</div>
+
+            <div class="q">比賽中什麼時候要換場？</div>
+            <div class="a">每一局打完都要換場；如果打到第三局，其中一方先到 11 分時也要換場。</div>
+        </div>
+    </div>
+
+    <!--footer-->
+    <footer>
+        <div class="ft wp">
+            <div>
+                <span class="en">BADMINTON WORLD</span>
+                <p>&copy;2026 版權所有 A11423029</p>
+            </div>
+            <button id="top-btn">▲</button>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function(){
+            // 點問題 → 下面的答案滑出來 / 收回去
+            $('.q').click(function(){
+                $(this).next('.a').slideToggle('slow');
+            });
+
+            // 回到頂端
+            $('#top-btn').click(function(){
+                $('html, body').animate({scrollTop: 0}, 600);
+            });
+        });
+    </script>
+</body>
+</html>

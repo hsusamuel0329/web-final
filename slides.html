@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>簡報 | 羽球小天地</title>
+    <link rel="icon" href="images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body{
+            margin: 0;
+            background-color: #05080f;
+            font-family: "Noto Sans TC", sans-serif;
+            color: #e8edf7;
+            overflow: hidden;
+        }
+        .en{
+            font-family: "Bebas Neue", sans-serif;
+            letter-spacing: 2px;
+        }
+        .yellow{ color: #f5b400; }
+        .blue{ color: #4d8dff; }
+
+        /* 16:9 舞台，用 JS 等比縮放 */
+        #stage{
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1280px;
+            height: 720px;
+            margin-left: -640px;
+            margin-top: -360px;
+            background-color: #0b1220;
+            overflow: hidden;
+        }
+        .slide{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1280px;
+            height: 720px;
+            box-sizing: border-box;
+            padding: 64px 80px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(40px);
+            transition: 0.5s;
+        }
+        .slide.active{
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+        .slide.blue-bg{
+            background: linear-gradient(135deg, #0b1220 0%, #12305e 55%, #1d4fa3 100%);
+        }
+
+        /* 標題 */
+        .kicker{
+            color: #f5b400;
+            font-size: 22px;
+        }
+        h2{
+            font-size: 46px;
+            margin: 0 0 30px;
+            line-height: 1.2;
+        }
+        h2::after{
+            content: "";
+            display: block;
+            width: 60px;
+            height: 5px;
+            margin-top: 14px;
+            background: linear-gradient(90deg, #4d8dff, #f5b400);
+            border-radius: 5px;
+        }
+        p, li{
+            font-size: 22px;
+            line-height: 1.7;
+        }
+        .muted{ color: #93a1bd; }
+
+        /* 封面 */
+        .cover{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cover-text{ width: 62%; }
+        .tag{
+            display: inline-block;
+            background-color: #f5b400;
+            color: #0b1220;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 4px 16px;
+            border-radius: 20px;
+        }
+        .cover h1{
+            font-size: 96px;
+            margin: 20px 0 0;
+            line-height: 1.1;
+        }
+        .cover .big-en{
+            font-size: 54px;
+            line-height: 1;
+        }
+        .cover-pic{
+            width: 34%;
+            text-align: center;
+        }
+        .cover-pic img{
+            width: 85%;
+            position: relative;
+            animation: floating 3s infinite;
+        }
+        .ring{
+            position: absolute;
+            border: 2px dashed rgba(245,180,0,0.35);
+            border-radius: 50%;
+            animation: spin 30s linear infinite;
+        }
+        @keyframes floating{
+            0%{top: 0; transform: rotate(-8deg);}
+            50%{top: -24px; transform: rotate(8deg);}
+            100%{top: 0; transform: rotate(-8deg);}
+        }
+        @keyframes spin{
+            0%{transform: rotate(0deg);}
+            100%{transform: rotate(360deg);}
+        }
+        .link-btn{
+            display: inline-block;
+            margin-top: 26px;
+            background-color: #f5b400;
+            color: #0b1220;
+            font-weight: 700;
+            font-size: 20px;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(245,180,0,0.35);
+            transition: 0.3s;
+        }
+        .link-btn:hover{ transform: translateY(-4px); }
+
+        /* 三欄重點 */
+        .row{
+            display: flex;
+            justify-content: space-between;
+        }
+        .box{
+            width: 31%;
+            box-sizing: border-box;
+            background-color: #131d33;
+            border: 1px solid #1f2b45;
+            border-top: 5px solid #f5b400;
+            border-radius: 14px;
+            padding: 26px;
+        }
+        .box .en{
+            font-size: 44px;
+            line-height: 1;
+            color: #4d8dff;
+        }
+        .box h3{
+            font-size: 26px;
+            margin: 10px 0;
+        }
+        .box p{
+            margin: 0;
+            color: #c9d3e8;
+            font-size: 19px;
+        }
+
+        /* 架構圖 */
+        .tree-top{
+            width: 260px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #f5b400;
+            color: #0b1220;
+            font-weight: 900;
+            font-size: 26px;
+            padding: 14px;
+            border-radius: 12px;
+        }
+        .tree-line{
+            width: 4px;
+            height: 30px;
+            margin: 0 auto;
+            background-color: #4d8dff;
+        }
+        .tree-bar{
+            height: 4px;
+            margin: 0 9%;
+            background-color: #4d8dff;
+        }
+        .tree-row{
+            display: flex;
+            justify-content: space-between;
+        }
+        .node{
+            width: 18.5%;
+            box-sizing: border-box;
+            text-align: center;
+            position: relative;
+            padding-top: 30px;
+        }
+        .node::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 30px;
+            margin-left: -2px;
+            background-color: #4d8dff;
+        }
+        .node div{
+            background-color: #131d33;
+            border: 1px solid #4d8dff;
+            border-radius: 12px;
+            padding: 18px 10px;
+            min-height: 150px;
+        }
+        .node b{
+            display: block;
+            font-size: 24px;
+        }
+        .node code{
+            display: block;
+            color: #f5b400;
+            font-size: 15px;
+            margin: 4px 0 10px;
+        }
+        .node span{
+            font-size: 17px;
+            color: #c9d3e8;
+        }
+
+        /* 配色 */
+        .swatches{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 36px;
+        }
+        .sw{
+            width: 23%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #1f2b45;
+        }
+        .sw .c{ height: 120px; }
+        .sw p{
+            margin: 0;
+            padding: 12px 16px;
+            background-color: #131d33;
+            font-size: 18px;
+        }
+        .sw code{ color: #93a1bd; }
+        .fonts{
+            display: flex;
+            justify-content: space-between;
+        }
+        .font-box{
+            width: 48.5%;
+            box-sizing: border-box;
+            background-color: #131d33;
+            border-radius: 14px;
+            padding: 22px 28px;
+        }
+        .font-box .sample{
+            font-size: 50px;
+            line-height: 1.2;
+        }
+
+        /* 頁面介紹 */
+        .page-slide{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        .shot{
+            width: 60%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #1f2b45;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .shot .bar{
+            background-color: #1f2b45;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: #93a1bd;
+        }
+        .shot .bar i{
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            margin-right: 5px;
+            background-color: #ff5f57;
+        }
+        .shot .bar i:nth-child(2){ background-color: #febc2e; }
+        .shot .bar i:nth-child(3){ background-color: #28c840; margin-right: 14px; }
+        .shot img{
+            width: 100%;
+            display: block;
+        }
+        .page-info{ width: 35%; }
+        .page-info h2{ font-size: 40px; }
+        .page-info ul{
+            padding-left: 22px;
+            margin: 0 0 20px;
+        }
+        .page-info li{
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+        .chip{
+            display: inline-block;
+            background-color: rgba(77,141,255,0.15);
+            border: 1px solid #4d8dff;
+            color: #9cc0ff;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 15px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin: 0 6px 8px 0;
+        }
+
+        /* 技術對照表 */
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th{
+            background-color: #1d4fa3;
+            padding: 10px 14px;
+            font-size: 19px;
+            text-align: left;
+        }
+        td{
+            padding: 8px 14px;
+            font-size: 18px;
+            background-color: #131d33;
+            border-bottom: 1px solid #1f2b45;
+        }
+        tr:nth-child(odd) td{ background-color: #17223b; }
+        td:first-child{
+            color: #f5b400;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        /* 程式碼 */
+        .code-row{
+            display: flex;
+            justify-content: space-between;
+        }
+        .code-box{ width: 48.5%; }
+        .code-box h3{
+            font-size: 22px;
+            margin: 0 0 10px;
+        }
+        pre{
+            margin: 0;
+            background-color: #070c16;
+            border: 1px solid #1f2b45;
+            border-radius: 12px;
+            padding: 20px 22px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 16px;
+            line-height: 1.65;
+            color: #c9d3e8;
+        }
+        .k{ color: #ff7ab2; }
+        .s{ color: #f5b400; }
+        .c{ color: #5d6b88; }
+        .f{ color: #4d8dff; }
+
+        /* 結語 */
+        .compare{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .cmp{
+            width: 42%;
+            box-sizing: border-box;
+            background-color: #131d33;
+            border-radius: 14px;
+            padding: 20px 26px;
+        }
+        .cmp.after{ border: 2px solid #f5b400; }
+        .cmp h3{
+            margin: 0 0 6px;
+            font-size: 24px;
+        }
+        .cmp li{ font-size: 19px; }
+        .arrow{
+            font-size: 60px;
+            color: #f5b400;
+        }
+        .end{
+            text-align: center;
+        }
+        .end .url{
+            font-family: "JetBrains Mono", monospace;
+            font-size: 26px;
+            color: #f5b400;
+        }
+
+        /* 控制列 */
+        #progress{
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4d8dff, #f5b400);
+            transition: 0.5s;
+            z-index: 5;
+        }
+        #page-num{
+            position: absolute;
+            right: 30px;
+            bottom: 18px;
+            font-size: 22px;
+            color: #93a1bd;
+            z-index: 5;
+        }
+        .nav-btn{
+            position: absolute;
+            bottom: 14px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background-color: #1f2b45;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 5;
+            transition: 0.3s;
+        }
+        .nav-btn:hover{
+            background-color: #f5b400;
+            color: #0b1220;
+        }
+        #prev{ left: 30px; }
+        #next{ left: 80px; }
+    </style>
+</head>
+<body>
+<div id="stage">
+
+    <!-- 1 封面 -->
+    <section class="slide blue-bg active">
+        <div class="ring" style="width:620px;height:620px;right:-140px;top:-120px;"></div>
+        <div class="ring" style="width:300px;height:300px;left:-110px;bottom:-120px;border-color:rgba(77,141,255,0.4);"></div>
+        <div class="cover" style="height:100%;">
+            <div class="cover-text">
+                <span class="tag">網頁程式設計 期末作業</span>
+                <h1>羽球小天地</h1>
+                <div class="big-en en">BADMINTON <span class="yellow">WORLD</span></div>
+                <p class="muted" style="margin-top:20px;">用這學期學到的 HTML、CSS、JavaScript、jQuery<br>做出 5 頁、有動畫和互動的羽球主題網站</p>
+                <p style="margin:0;">A11423029</p>
+                <a class="link-btn" href="https://hsusamuel0329.github.io/web-final/" target="_blank">🔗 打開網站</a>
+            </div>
+            <div class="cover-pic"><img src="images/shuttle.png" alt="羽毛球"></div>
+        </div>
+    </section>
+
+    <!-- 2 主題 -->
+    <section class="slide">
+        <span class="kicker en">Why Badminton</span>
+        <h2>主題與目標</h2>
+        <p style="margin-top:-8px;">延續期中作業「羽球小天地」，把原本 3 頁的介紹網站<span class="yellow">升級</span>成更完整、更好玩的版本。</p>
+        <div class="row" style="margin-top:36px;">
+            <div class="box">
+                <span class="en">01</span>
+                <h3>內容更完整</h3>
+                <p>從 3 頁擴充到 5 頁，新增「技巧教學」和「台灣選手」。</p>
+            </div>
+            <div class="box">
+                <span class="en">02</span>
+                <h3>視覺更華麗</h3>
+                <p>深色運動風、漸層背景、keyframes 動畫，讓網站有速度感。</p>
+            </div>
+            <div class="box">
+                <span class="en">03</span>
+                <h3>加入互動</h3>
+                <p>用 JavaScript 和 jQuery 做滑鼠互動、展開收合和球場動畫。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 架構 -->
+    <section class="slide">
+        <span class="kicker en">Site Map</span>
+        <h2>網站架構</h2>
+        <div class="tree-top">🏸 首頁 index.html</div>
+        <div class="tree-line"></div>
+        <div class="tree-bar"></div>
+        <div class="tree-row">
+            <div class="node"><div><b>首頁</b><code>index.html</code><span>主視覺動畫<br>數據、認識羽球</span></div></div>
+            <div class="node"><div><b>裝備介紹</b><code>gear.html</code><span>球拍、球、鞋、衣<br>看更多展開</span></div></div>
+            <div class="node"><div><b>技巧教學</b><code>skills.html</code><span>四種擊球<br>球場動畫</span></div></div>
+            <div class="node"><div><b>比賽規則</b><code>rules.html</code><span>規則、表格<br>常見問題</span></div></div>
+            <div class="node"><div><b>台灣選手</b><code>players.html</code><span>選手卡片<br>奧運榮耀</span></div></div>
+        </div>
+        <p class="muted" style="margin-top:26px;font-size:19px;">每一頁都共用同一個 <span class="yellow">style.css</span>、同一組導覽列和頁尾，目前所在的頁面會有黃色底線。</p>
+    </section>
+
+    <!-- 4 設計 -->
+    <section class="slide">
+        <span class="kicker en">Design</span>
+        <h2>設計風格</h2>
+        <div class="swatches">
+            <div class="sw"><div class="c" style="background:#0b1220;"></div><p>深夜藍 <code>#0b1220</code></p></div>
+            <div class="sw"><div class="c" style="background:#1d4fa3;"></div><p>球場藍 <code>#1d4fa3</code></p></div>
+            <div class="sw"><div class="c" style="background:#f5b400;"></div><p>羽球黃 <code>#f5b400</code></p></div>
+            <div class="sw"><div class="c" style="background:#e8edf7;"></div><p>文字白 <code>#e8edf7</code></p></div>
+        </div>
+        <div class="fonts">
+            <div class="font-box">
+                <div class="sample en">FEEL THE SPEED</div>
+                <p class="muted" style="margin:0;font-size:18px;">Bebas Neue：英文標題，細長有力，有運動感</p>
+            </div>
+            <div class="font-box">
+                <div class="sample" style="font-weight:900;">羽球小天地</div>
+                <p class="muted" style="margin:0;font-size:18px;">Noto Sans TC：中文內文，清楚好讀</p>
+            </div>
+        </div>
+        <p class="muted" style="font-size:18px;margin-top:20px;">配色靈感來自期中 banner 的藍色球場與黃色線條，兩種字型都用 Google Fonts 引入。</p>
+    </section>
+
+    <!-- 5 首頁 -->
+    <section class="slide">
+        <div class="page-slide">
+            <div class="shot">
+                <div class="bar"><i></i><i></i><i></i>index.html</div>
+                <img src="slides/index.jpg" alt="首頁截圖">
+            </div>
+            <div class="page-info">
+                <span class="kicker en">Page 01</span>
+                <h2>首頁</h2>
+                <ul>
+                    <li>羽毛球上下飄動、背景圓圈慢慢旋轉</li>
+                    <li>四個數據方塊，滑過會浮起來</li>
+                    <li>側欄「把滑鼠移過來接球」互動方塊</li>
+                </ul>
+                <span class="chip">@keyframes</span><span class="chip">flex</span><span class="chip">article / aside</span><span class="chip">addEventListener</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 裝備 -->
+    <section class="slide">
+        <div class="page-slide">
+            <div class="shot">
+                <div class="bar"><i></i><i></i><i></i>gear.html</div>
+                <img src="slides/gear.jpg" alt="裝備頁截圖">
+            </div>
+            <div class="page-info">
+                <span class="kicker en">Page 02</span>
+                <h2>裝備介紹</h2>
+                <ul>
+                    <li>四張卡片：球拍、羽毛球、球鞋、球衣</li>
+                    <li>滑過卡片會浮起、照片放大</li>
+                    <li>點「看更多」，詳細說明會滑出來</li>
+                </ul>
+                <span class="chip">:hover</span><span class="chip">transition</span><span class="chip">box-shadow</span><span class="chip">slideToggle()</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7 技巧 -->
+    <section class="slide">
+        <div class="page-slide">
+            <div class="shot">
+                <div class="bar"><i></i><i></i><i></i>skills.html</div>
+                <img src="slides/skills.jpg" alt="技巧頁截圖">
+            </div>
+            <div class="page-info">
+                <span class="kicker en">Page 03</span>
+                <h2>技巧教學</h2>
+                <ul>
+                    <li>滑鼠移到殺球、吊球、切球、挑球，右邊說明跟著換</li>
+                    <li>球場模擬：按按鈕，球會照不同路線飛</li>
+                    <li>球變大＝飛得高</li>
+                </ul>
+                <span class="chip">mouseover / mouseout</span><span class="chip">innerHTML</span><span class="chip">animate()</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8 規則 -->
+    <section class="slide">
+        <div class="page-slide">
+            <div class="shot">
+                <div class="bar"><i></i><i></i><i></i>rules.html</div>
+                <img src="slides/rules.jpg" alt="規則頁截圖">
+            </div>
+            <div class="page-info">
+                <span class="kicker en">Page 04</span>
+                <h2>比賽規則</h2>
+                <ul>
+                    <li>四張編號卡片整理基本規則</li>
+                    <li>單打、雙打資料表格，滑過整列變色</li>
+                    <li>常見問題：點問題才展開答案</li>
+                </ul>
+                <span class="chip">table</span><span class="chip">:nth-child</span><span class="chip">slideToggle()</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9 選手 -->
+    <section class="slide">
+        <div class="page-slide">
+            <div class="shot">
+                <div class="bar"><i></i><i></i><i></i>players.html</div>
+                <img src="slides/players.jpg" alt="選手頁截圖">
+            </div>
+            <div class="page-info">
+                <span class="kicker en">Page 05</span>
+                <h2>台灣選手</h2>
+                <ul>
+                    <li>戴資穎、周天成、麟洋配、林俊易</li>
+                    <li>右上角的項目徽章用絕對定位</li>
+                    <li>按鈕展開「麟洋配奧運二連霸」</li>
+                </ul>
+                <span class="chip">position: absolute</span><span class="chip">flex</span><span class="chip">slideToggle()</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 技術對照 -->
+    <section class="slide">
+        <span class="kicker en">What I Used</span>
+        <h2 style="margin-bottom:20px;">這學期學的，用在哪裡</h2>
+        <table>
+            <tr><th>週次</th><th>上課內容</th><th>用在網站哪裡</th></tr>
+            <tr><td>09/17</td><td>HTML 標題、清單</td><td>全站文字內容</td></tr>
+            <tr><td>10/01</td><td>class、外部 CSS</td><td>五頁共用 style.css</td></tr>
+            <tr><td>10/08</td><td>table 表格</td><td>規則頁「比賽資料一覽」</td></tr>
+            <tr><td>10/22</td><td>header / nav / article / aside / footer、Flexbox、Google Fonts</td><td>全站版面、導覽列</td></tr>
+            <tr><td>11/12</td><td>卡片、box-shadow、hover、transition</td><td>裝備卡片、選手卡片</td></tr>
+            <tr><td>11/26</td><td>@keyframes 動畫</td><td>首頁羽毛球飄動、圓圈旋轉</td></tr>
+            <tr><td>12/03</td><td>JavaScript addEventListener</td><td>接球方塊、技巧說明切換</td></tr>
+            <tr><td>12/17</td><td>jQuery slideToggle、animate</td><td>看更多、FAQ、球場動畫、回到頂端</td></tr>
+        </table>
+    </section>
+
+    <!-- 11 程式碼 -->
+    <section class="slide">
+        <span class="kicker en">Code</span>
+        <h2>程式碼重點</h2>
+        <div class="code-row">
+            <div class="code-box">
+                <h3>CSS：羽毛球飄動 <span class="muted" style="font-size:17px;">style.css</span></h3>
+<pre><span class="f">.hero-pic img</span>{
+    animation: <span class="s">floating 3s infinite</span>;
+    position: relative;
+}
+<span class="k">@keyframes</span> <span class="f">floating</span>{
+    0%{ top: 0px;   transform: rotate(-8deg); }
+    50%{ top: -30px; transform: rotate(8deg); }
+    100%{ top: 0px;  transform: rotate(-8deg); }
+}</pre>
+            </div>
+            <div class="code-box">
+                <h3>jQuery：挑球動畫 <span class="muted" style="font-size:17px;">skills.html</span></h3>
+<pre><span class="c">// 先飛高（球變大），再落到後場</span>
+$(<span class="s">'#btn-lift'</span>).<span class="f">click</span>(<span class="k">function</span>(){
+    <span class="f">reset</span>(<span class="s">'挑球：又高又遠'</span>);
+    $(<span class="s">'#shuttle'</span>)
+      .<span class="f">animate</span>({left:<span class="s">'45%'</span>, top:<span class="s">'25%'</span>,
+                width:<span class="s">'95px'</span>}, 900)
+      .<span class="f">animate</span>({left:<span class="s">'88%'</span>, top:<span class="s">'20%'</span>,
+                width:<span class="s">'36px'</span>}, 900);
+});</pre>
+            </div>
+        </div>
+        <p class="muted" style="font-size:18px;margin-top:20px;">俯視的球場看不出高度，所以用「球的大小」代表飛多高：兩段 animate 連在一起，就能做出先升高、再落下的效果。</p>
+    </section>
+
+    <!-- 12 結語 -->
+    <section class="slide blue-bg">
+        <span class="kicker en">Before &amp; After</span>
+        <h2>期中 → 期末</h2>
+        <div class="compare">
+            <div class="cmp">
+                <h3 class="muted">期中</h3>
+                <ul>
+                    <li>3 頁</li>
+                    <li>白底藍字，靜態版面</li>
+                    <li>只有 HTML + CSS</li>
+                </ul>
+            </div>
+            <div class="arrow">➜</div>
+            <div class="cmp after">
+                <h3 class="yellow">期末</h3>
+                <ul>
+                    <li>5 頁</li>
+                    <li>深色運動風＋動畫</li>
+                    <li>加上 JavaScript、jQuery 互動</li>
+                </ul>
+            </div>
+        </div>
+        <div class="end">
+            <div class="url">hsusamuel0329.github.io/web-final</div>
+            <a class="link-btn" href="https://hsusamuel0329.github.io/web-final/" target="_blank">🔗 打開網站</a>
+            <div class="en" style="font-size:40px;margin-top:14px;">THANK YOU</div>
+        </div>
+    </section>
+
+    <div id="progress"></div>
+    <div id="page-num" class="en">1 / 12</div>
+    <button class="nav-btn" id="prev">◀</button>
+    <button class="nav-btn" id="next">▶</button>
+</div>
+
+<script>
+    const slides = document.getElementsByClassName('slide');
+    const total = slides.length;
+    let now = 0;
+
+    function show(n){
+        if(n < 0 || n >= total){ return; }
+        slides[now].classList.remove('active');
+        now = n;
+        slides[now].classList.add('active');
+        document.getElementById('page-num').innerHTML = (now + 1) + ' / ' + total;
+        document.getElementById('progress').style.width = ((now + 1) / total * 100) + '%';
+    }
+
+    document.getElementById('prev').addEventListener('click', function(){ show(now - 1); });
+    document.getElementById('next').addEventListener('click', function(){ show(now + 1); });
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ show(now + 1); }
+        if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ show(now - 1); }
+    });
+
+    // 依視窗大小等比縮放 1280×720 的舞台
+    function fit(){
+        const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+        document.getElementById('stage').style.transform = 'scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+    show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>裝備介紹 | 羽球小天地</title>
+    <link rel="icon" href="images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <!--header-->
+    <header class="page-header">
+        <div class="header-in wp">
+            <h1 class="logo"><a href="index.html"><img src="images/icon.png" alt="logo"></a><a href="index.html">羽球小天地</a></h1>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a class="now" href="gear.html">裝備介紹</a></li>
+                    <li><a href="skills.html">技巧教學</a></li>
+                    <li><a href="rules.html">比賽規則</a></li>
+                    <li><a href="players.html">台灣選手</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--頁面標題-->
+    <div class="page-top">
+        <h2>羽球裝備介紹</h2>
+        <p class="en">GEAR UP BEFORE YOU PLAY</p>
+    </div>
+
+    <div class="cards wp">
+        <!--card-1-->
+        <div class="cad">
+            <div class="photo-box"><img class="ph" src="images/racket.jpg" alt="羽球拍"></div>
+            <h3>羽球拍</h3>
+            <p>球拍重量通常在 80～90 克左右，新手建議選比較輕、拍頭不會太重的球拍。</p>
+            <button class="more-btn">看更多 ▼</button>
+            <div class="more">
+                <ul>
+                    <li>重量：3U 約 85–89 克，4U 約 80–84 克，新手建議 4U。</li>
+                    <li>平衡點：頭重拍適合殺球進攻，頭輕拍揮拍快、適合防守。</li>
+                    <li>穿線磅數：新手建議 22–24 磅。</li>
+                </ul>
+            </div>
+        </div>
+        <!--card-2-->
+        <div class="cad">
+            <div class="photo-box"><img class="ph" src="images/ball.jpg" alt="羽毛球"></div>
+            <h3>羽毛球</h3>
+            <p>比賽用球是鵝毛或鴨毛做的，練習可以用比較耐打的尼龍球。</p>
+            <button class="more-btn">看更多 ▼</button>
+            <div class="more">
+                <ul>
+                    <li>鵝毛球：比賽用，飛行穩定、比較耐打。</li>
+                    <li>鴨毛球：價格比較便宜，適合平常練習。</li>
+                    <li>尼龍球：最耐打，適合初學者和戶外練習。</li>
+                </ul>
+            </div>
+        </div>
+        <!--card-3-->
+        <div class="cad">
+            <div class="photo-box"><img class="ph" src="images/shoes.webp" alt="羽球鞋"></div>
+            <h3>羽球鞋</h3>
+            <p>鞋底防滑、包覆性好，可以保護腳踝，避免急停時受傷。</p>
+            <button class="more-btn">看更多 ▼</button>
+            <div class="more">
+                <ul>
+                    <li>鞋底：選防滑的生膠底，在木地板或 PU 地板上才抓得住。</li>
+                    <li>避震：腳跟有避震設計，減少跳躍落地的衝擊。</li>
+                    <li>不要穿慢跑鞋打球，側向移動容易扭傷。</li>
+                </ul>
+            </div>
+        </div>
+        <!--card-4-->
+        <div class="cad">
+            <div class="photo-box"><img class="ph" src="images/shirt.avif" alt="羽球衣"></div>
+            <h3>球衣</h3>
+            <p>選擇透氣、排汗的運動衣，大量流汗時也能保持舒適。</p>
+            <button class="more-btn">看更多 ▼</button>
+            <div class="more">
+                <ul>
+                    <li>材質：選排汗、快乾的布料，不要穿純棉衣服。</li>
+                    <li>版型：稍微寬鬆、不卡肩膀，揮拍才不受限制。</li>
+                    <li>多帶一件替換，打完球換上乾衣服避免著涼。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--footer-->
+    <footer>
+        <div class="ft wp">
+            <div>
+                <span class="en">BADMINTON WORLD</span>
+                <p>&copy;2026 版權所有 A11423029</p>
+            </div>
+            <button id="top-btn">▲</button>
+        </div>
+    </footer>
+
+    <script>
+        $(document).ready(function(){
+            // 點「看更多」：把按鈕下面那一塊 .more 滑下來 / 收起來
+            $('.more-btn').click(function(){
+                $(this).next('.more').slideToggle('slow');
+            });
+
+            // 回到頂端
+            $('#top-btn').click(function(){
+                $('html, body').animate({scrollTop: 0}, 600);
+            });
+        });
+    </script>
+</body>
+</html>

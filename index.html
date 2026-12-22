@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽球小天地 | 首頁</title>
+    <link rel="icon" href="images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <!--header-->
+    <header class="page-header">
+        <div class="header-in wp">
+            <h1 class="logo"><a href="index.html"><img src="images/icon.png" alt="logo"></a><a href="index.html">羽球小天地</a></h1>
+            <nav>
+                <ul class="main-nav">
+                    <li><a class="now" href="index.html">首頁</a></li>
+                    <li><a href="gear.html">裝備介紹</a></li>
+                    <li><a href="skills.html">技巧教學</a></li>
+                    <li><a href="rules.html">比賽規則</a></li>
+                    <li><a href="players.html">台灣選手</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--hero 主視覺-->
+    <div class="hero">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="hero-in wp">
+            <div class="hero-text">
+                <span class="hero-tag">世界上最快的球類運動</span>
+                <h2 class="en">FEEL THE <span class="yellow">SPEED</span></h2>
+                <p>一支球拍、一顆羽毛球，就能和朋友一起流汗。<br>從裝備、技巧到比賽規則，帶你認識羽球的世界。</p>
+                <a class="btn" href="skills.html">開始學技巧</a>
+                <a class="btn btn-line" href="players.html">認識台灣選手</a>
+            </div>
+            <div class="hero-pic">
+                <img src="images/shuttle.png" alt="羽毛球">
+            </div>
+        </div>
+    </div>
+
+    <!--數據區-->
+    <div class="stats wp">
+        <div class="stat">
+            <div class="num en">400+</div>
+            <p>殺球時速（公里）</p>
+        </div>
+        <div class="stat">
+            <div class="num en">16</div>
+            <p>一顆球的羽毛數</p>
+        </div>
+        <div class="stat">
+            <div class="num en">21</div>
+            <p>每局分數</p>
+        </div>
+        <div class="stat">
+            <div class="num en">1992</div>
+            <p>成為奧運正式項目</p>
+        </div>
+    </div>
+
+    <!--標題-->
+    <div class="sec-title">
+        <span class="en">About Badminton</span>
+        <h2>認識羽球</h2>
+    </div>
+
+    <!--content-->
+    <div class="news-content wp">
+        <article>
+            <img src="images/lin.jpg" alt="林俊易比賽照片">
+            <h3>什麼是羽球？</h3>
+            <p>羽球是一種用球拍把羽毛球打過球網的運動，可以分成單打和雙打。羽毛球的速度非常快，殺球的球速甚至可以超過每小時 400 公里，是世界上球速最快的球類運動之一。</p>
+            <p>在台灣，羽球是非常受歡迎的運動，不論在學校、運動中心或公園都很常看到有人在打。只要一支球拍、一顆球，就可以和朋友一起運動、流汗，是很適合大家入門的運動。</p>
+
+            <h3>打羽球的好處</h3>
+            <p>打羽球需要一直跑動、跳躍和揮拍，可以訓練心肺功能、反應速度和全身的協調性。而且雙打需要和隊友配合，也能培養團隊默契。</p>
+        </article>
+
+        <!--側邊欄位-->
+        <aside>
+            <h3>羽球小知識</h3>
+            <ul>
+                <li>一顆比賽用羽毛球大約有 16 根羽毛</li>
+                <li>羽球在 1992 年成為奧運正式項目</li>
+                <li>比賽採 21 分制，三戰兩勝</li>
+                <li>台灣選手曾在奧運拿下羽球金牌</li>
+            </ul>
+            <!--滑鼠互動-->
+            <div id="hit-box">🏸 把滑鼠移過來接球！</div>
+        </aside>
+    </div>
+
+    <img class="banner" src="images/banner-new.jpg" alt="Badminton Tournament">
+
+    <!--footer-->
+    <footer>
+        <div class="ft wp">
+            <div>
+                <span class="en">BADMINTON WORLD</span>
+                <p>&copy;2026 版權所有 A11423029</p>
+            </div>
+            <button id="top-btn">▲</button>
+        </div>
+    </footer>
+
+    <script>
+        // 滑鼠移入、移出時換文字
+        const hitBox = document.getElementById('hit-box');
+        hitBox.addEventListener('mouseover', function(){
+            hitBox.innerHTML = '💥 漂亮！接到了！';
+        });
+        hitBox.addEventListener('mouseout', function(){
+            hitBox.innerHTML = '🏸 把滑鼠移過來接球！';
+        });
+
+        // jQuery：回到頂端
+        $(document).ready(function(){
+            $('#top-btn').click(function(){
+                $('html, body').animate({scrollTop: 0}, 600);
+            });
+        });
+    </script>
+</body>
+</html>

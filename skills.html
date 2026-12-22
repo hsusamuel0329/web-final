@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技巧教學 | 羽球小天地</title>
+    <link rel="icon" href="images/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <!--header-->
+    <header class="page-header">
+        <div class="header-in wp">
+            <h1 class="logo"><a href="index.html"><img src="images/icon.png" alt="logo"></a><a href="index.html">羽球小天地</a></h1>
+            <nav>
+                <ul class="main-nav">
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="gear.html">裝備介紹</a></li>
+                    <li><a class="now" href="skills.html">技巧教學</a></li>
+                    <li><a href="rules.html">比賽規則</a></li>
+                    <li><a href="players.html">台灣選手</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--頁面標題-->
+    <div class="page-top">
+        <h2>基本擊球技巧</h2>
+        <p class="en">MASTER YOUR SHOTS</p>
+    </div>
+
+    <div class="sec-title">
+        <span class="en">Hover to learn</span>
+        <h2>把滑鼠移到技巧上</h2>
+    </div>
+
+    <!--技巧說明-->
+    <div class="skill-area wp">
+        <div class="skill-list">
+            <div class="skill" id="smash"><span class="en">SMASH</span>殺球</div>
+            <div class="skill" id="drop"><span class="en">DROP</span>吊球</div>
+            <div class="skill" id="cut"><span class="en">CUT</span>切球</div>
+            <div class="skill" id="lift"><span class="en">LIFT</span>挑球</div>
+        </div>
+        <div class="skill-info">
+            <h3 id="info-title">選一個技巧吧！</h3>
+            <p id="info-text">羽球有很多種擊球方式，每一種的速度、落點都不一樣。把滑鼠移到左邊的方塊，就會在這裡看到說明。</p>
+        </div>
+    </div>
+
+    <!--球場動畫-->
+    <div class="sec-title">
+        <span class="en">Try it on court</span>
+        <h2>球場模擬</h2>
+    </div>
+
+    <div class="wp">
+        <div class="court">
+            <div class="line mid"></div>
+            <div class="line s1"></div>
+            <div class="line s2"></div>
+            <div class="line net"></div>
+            <div class="player p-a">你</div>
+            <div class="player p-b">對手</div>
+            <img id="shuttle" src="images/shuttle.png" alt="羽毛球">
+        </div>
+        <p id="shot-name">按下面的按鈕發球！（球變大＝飛得高）</p>
+        <div class="shot-btns">
+            <button class="btn" id="btn-smash">殺球</button>
+            <button class="btn" id="btn-drop">吊球</button>
+            <button class="btn" id="btn-cut">切球</button>
+            <button class="btn" id="btn-lift">挑球</button>
+        </div>
+    </div>
+
+    <!--footer-->
+    <footer>
+        <div class="ft wp">
+            <div>
+                <span class="en">BADMINTON WORLD</span>
+                <p>&copy;2026 版權所有 A11423029</p>
+            </div>
+            <button id="top-btn">▲</button>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 滑鼠移入技巧方塊 → 換右邊說明 =====
+        const infoTitle = document.getElementById('info-title');
+        const infoText = document.getElementById('info-text');
+        const startTitle = infoTitle.innerHTML;
+        const startText = infoText.innerHTML;
+
+        function showSkill(id, title, text){
+            const box = document.getElementById(id);
+            box.addEventListener('mouseover', function(){
+                infoTitle.innerHTML = title;
+                infoText.innerHTML = text;
+            });
+            box.addEventListener('mouseout', function(){
+                infoTitle.innerHTML = startTitle;
+                infoText.innerHTML = startText;
+            });
+        }
+
+        showSkill('smash', '殺球 Smash', '從高處用力往下擊球，速度最快、角度最陡，是最主要的得分武器。重點是要在最高點擊球，並且用手腕和前臂的力量。');
+        showSkill('drop', '吊球 Drop', '動作看起來像要殺球，其實只輕輕把球打到對方網前。對手如果退在後場，就很難來得及上網救球。');
+        showSkill('cut', '切球 Cut', '擊球時拍面斜斜地切過球，球速比殺球慢、落點比較近，會讓對手判斷錯誤，是很好用的變化球。');
+        showSkill('lift', '挑球 Lift', '在網前把球往上挑到對方的後場底線，讓自己有時間回到場地中間，是很重要的防守技巧。');
+
+        // ===== jQuery：球場動畫 =====
+        $(document).ready(function(){
+
+            // 每次發球前，把球放回起點
+            function reset(name){
+                $('#shuttle').stop(true).css({left: '10%', top: '40%', width: '40px'});
+                $('#shot-name').html(name);
+            }
+
+            // 殺球：又快又直，飛得低
+            $('#btn-smash').click(function(){
+                reset('💥 殺球：又快又低，直接往下壓！');
+                $('#shuttle').animate({left: '86%', top: '62%'}, 350);
+            });
+
+            // 吊球：先飛高一點，再慢慢掉到網前
+            $('#btn-drop').click(function(){
+                reset('🪶 吊球：輕輕落在對方網前');
+                $('#shuttle')
+                    .animate({left: '35%', top: '35%', width: '55px'}, 700)
+                    .animate({left: '56%', top: '45%', width: '30px'}, 900);
+            });
+
+            // 切球：斜斜地切到另一邊
+            $('#btn-cut').click(function(){
+                reset('🔪 切球：斜線變化，騙過對手');
+                $('#shuttle')
+                    .animate({left: '40%', top: '55%', width: '48px'}, 450)
+                    .animate({left: '62%', top: '80%', width: '32px'}, 500);
+            });
+
+            // 挑球：飛很高，再落到後場
+            $('#btn-lift').click(function(){
+                reset('🚀 挑球：又高又遠，飛到後場底線');
+                $('#shuttle')
+                    .animate({left: '45%', top: '25%', width: '95px'}, 900)
+                    .animate({left: '88%', top: '20%', width: '36px'}, 900);
+            });
+
+            // 回到頂端
+            $('#top-btn').click(function(){
+                $('html, body').animate({scrollTop: 0}, 600);
+            });
+        });
+    </script>
+</body>
+</html>
