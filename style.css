@@ -678,8 +678,22 @@ tr:hover td{
     height: 100%;
     object-fit: cover;
 }
-.avatar.gold{
-    background: linear-gradient(160deg, #f5b400, #8a5a00);
+.avatar .pos-top{
+    object-position: center top;
+}
+/* 照片來源 */
+.credit{
+    font-size: 0.85rem;
+    color: #93a1bd;
+    margin-top: 16px;
+}
+/* 選手頁：照片來源接在卡片下面 */
+.player-credit{
+    margin-top: -40px;
+    margin-bottom: 30px;
+}
+.credit a{
+    color: #4d8dff;
 }
 .p-info{
     width: 64%;
